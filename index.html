@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b6e4f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>EzDone</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- TOP BRANDING HEADER -->
+    <header class="app-header">
+      <div class="header-content">
+        <img class="app-logo" src="./logo.png" alt="EzDone Logo" />
+        <h1 class="app-title">EzDone</h1>
+      </div>
+    </header>
+
+    <div class="page-shell">
+      <!-- HOME VIEW -->
+      <div id="home-view" class="view active">
+        <!-- Daily Check-in -->
+        <section class="reminder-card">
+          <h2>Daily check-in</h2>
+          
+          <div class="reminder-card-row mt-3">
+            <label class="stacked-field">
+              <span>Reminder time</span>
+              <input id="reminder-time" type="time" />
+            </label>
+
+            <div class="stacked-field">
+              <span class="field-label">Repeat</span>
+              <div class="segmented-control">
+                <input type="radio" id="repeat-everyday" name="repeatType" value="everyday" checked>
+                <label for="repeat-everyday" class="segment">Daily</label>
+                <input type="radio" id="repeat-custom" name="repeatType" value="custom">
+                <label for="repeat-custom" class="segment">Custom</label>
+              </div>
+            </div>
+          </div>
+
+          <div id="custom-days-selector" class="days-selector hidden mt-2">
+            <label class="day-chip"><input type="checkbox" value="0"><span>S</span></label>
+            <label class="day-chip"><input type="checkbox" value="1"><span>M</span></label>
+            <label class="day-chip"><input type="checkbox" value="2"><span>T</span></label>
+            <label class="day-chip"><input type="checkbox" value="3"><span>W</span></label>
+            <label class="day-chip"><input type="checkbox" value="4"><span>T</span></label>
+            <label class="day-chip"><input type="checkbox" value="5"><span>F</span></label>
+            <label class="day-chip"><input type="checkbox" value="6"><span>S</span></label>
+          </div>
+
+          <div class="reminder-actions mt-3">
+            <button id="save-reminder" class="primary-button">Save</button>
+            <button id="enable-notifications" class="ghost-button">Notify</button>
+            <button id="test-reminder" class="ghost-button">Test</button>
+          </div>
+          
+          <div class="reminder-summary mt-3">
+            <p id="reminder-status-text" class="microcopy">Status: <strong>Not set</strong></p>
+            <p id="reminder-status-sub" class="microcopy">Configure your reminder to get started.</p>
+          </div>
+        </section>
+
+        <!-- Quick Entry -->
+        <section class="panel control-panel mt-4">
+          <div class="panel-heading">
+            <h2>Quick entry</h2>
+          </div>
+          <form id="expense-form" class="expense-form">
+            <label class="stacked-field">
+              <span>Date</span>
+              <input id="entry-date" name="date" type="date" required />
+            </label>
+            <div class="stacked-field">
+              <span class="field-label">Type</span>
+              <div class="segmented-control">
+                <input type="radio" id="entry-expense" name="txnType" value="Expense" checked>
+                <label for="entry-expense" class="segment">Expense</label>
+                <input type="radio" id="entry-earning" name="txnType" value="Earning">
+                <label for="entry-earning" class="segment">Earning</label>
+              </div>
+            </div>
+            <label class="stacked-field full-width">
+              <span>Product</span>
+              <input id="entry-name" name="name" type="text" placeholder="Groceries, rent, salary..." required />
+            </label>
+            <label class="stacked-field">
+              <span>Price</span>
+              <input id="entry-amount" name="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" required />
+            </label>
+            <label class="stacked-field">
+              <span>Payment Type</span>
+              <select id="entry-payment" name="paymentType" required>
+                <option value="Debit">Debit</option>
+                <option value="Credit">Credit</option>
+                <option value="Cash">Cash</option>
+                <option value="Loan">Loan</option>
+              </select>
+            </label>
+            <label class="stacked-field full-width">
+              <span>Note</span>
+              <input id="entry-note" name="note" type="text" placeholder="Optional note" />
+            </label>
+            <div class="form-actions mt-3">
+              <button class="primary-button" type="submit">Add Entry</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Monthly Summary -->
+        <section class="panel summary-panel mt-4">
+          <div class="panel-heading">
+            <h2>Monthly summary</h2>
+          </div>
+          <div class="summary-grid">
+            <article class="metric">
+              <span>Total Spent</span>
+              <strong id="total-spent">$0.00</strong>
+            </article>
+            <article class="metric accent">
+              <span>Earnings</span>
+              <strong id="total-earnings">$0.00</strong>
+            </article>
+            <article class="metric">
+              <span>Debit</span>
+              <strong id="total-debit">$0.00</strong>
+            </article>
+            <article class="metric">
+              <span>Credit</span>
+              <strong id="total-credit">$0.00</strong>
+            </article>
+            <article class="metric">
+              <span>Cash</span>
+              <strong id="total-cash">$0.00</strong>
+            </article>
+            <article class="metric">
+              <span>Loan</span>
+              <strong id="total-loan">$0.00</strong>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- MONTHLY VIEW -->
+      <div id="monthly-view" class="view hidden mt-2">
+        <div class="app-page-header">
+          <h2 class="m-0">Monthly</h2>
+          <button id="export-month" class="text-button">Export CSV</button>
+        </div>
+        
+        <div class="month-selector-wrap">
+          <div id="month-tabs" class="month-tabs" aria-label="Months"></div>
+        </div>
+
+        <div class="monthly-list-wrap">
+          <div class="top-total-box mt-3">
+            <span class="microcopy">Total Spent</span>
+            <strong id="monthly-top-total">$0.00</strong>
+          </div>
+          <div id="sheet-body" class="clean-list mt-3"></div>
+        </div>
+      </div>
+
+      <!-- LOANS VIEW -->
+      <div id="loans-view" class="view hidden mt-4">
+        <section class="panel loans-panel">
+          <div class="sheet-toolbar" style="justify-content: space-between;">
+            <h2 class="m-0">Loans sheet</h2>
+            <button id="export-loans" class="text-button">Export CSV</button>
+          </div>
+          <form id="loan-form" class="loan-form mt-4">
+            <label class="stacked-field">
+              <span>Name</span>
+              <input id="loan-name" name="name" type="text" required />
+            </label>
+            <label class="stacked-field">
+              <span>Date</span>
+              <input id="loan-date" name="date" type="date" required />
+            </label>
+            <label class="stacked-field">
+              <span>Amount Given</span>
+              <input id="loan-given" name="given" type="number" inputmode="decimal" min="0" step="0.01" required />
+            </label>
+            <label class="stacked-field">
+              <span>Remaining Loan</span>
+              <input id="loan-remaining" name="remaining" type="number" inputmode="decimal" min="0" step="0.01" required />
+            </label>
+            <label class="stacked-field full-width">
+              <span>Note</span>
+              <input id="loan-note" name="note" type="text" placeholder="Optional note" />
+            </label>
+            <div class="form-actions mt-3">
+              <button class="primary-button" type="submit">Add Loan</button>
+            </div>
+          </form>
+          <div class="sheet-wrap mt-4">
+            <div id="loan-body" class="card-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- EARNINGS VIEW -->
+      <div id="earnings-view" class="view hidden mt-4">
+        <section class="panel earnings-panel">
+          <div class="sheet-toolbar" style="justify-content: space-between;">
+            <h2 class="m-0">Earnings</h2>
+            <button id="export-earnings" class="text-button">Export CSV</button>
+          </div>
+          <form id="earning-form" class="loan-form mt-4">
+            <label class="stacked-field">
+              <span>Date</span>
+              <input id="earning-date" name="date" type="date" required />
+            </label>
+            <label class="stacked-field">
+              <span>Source</span>
+              <input id="earning-source" name="source" type="text" required />
+            </label>
+            <label class="stacked-field">
+              <span>Amount</span>
+              <input id="earning-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" required />
+            </label>
+            <label class="stacked-field">
+              <span>Payment Received Type</span>
+              <select id="earning-payment" name="paymentType">
+                <option value="Direct Deposit">Direct Deposit</option>
+                <option value="Cash">Cash</option>
+                <option value="Check">Check</option>
+                <option value="Transfer">Transfer</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label class="stacked-field full-width">
+              <span>Note</span>
+              <input id="earning-note" name="note" type="text" placeholder="Optional note" />
+            </label>
+            <div class="form-actions mt-3">
+              <button class="primary-button" type="submit">Add Earning</button>
+            </div>
+          </form>
+          <div class="sheet-wrap mt-4">
+            <div id="earning-body" class="card-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-target="home-view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-target="monthly-view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Monthly</span>
+      </button>
+      <button class="nav-item" data-target="loans-view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        <span>Loans</span>
+      </button>
+      <button class="nav-item" data-target="earnings-view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><line x1="12" y1="18" x2="12" y2="22"></line><line x1="12" y1="2" x2="12" y2="6"></line></svg>
+        <span>Earnings</span>
+      </button>
+    </nav>
+
+    <dialog id="reminder-dialog" class="reminder-dialog">
+      <form id="reminder-form" method="dialog" class="reminder-dialog-form">
+        <div>
+          <p class="eyebrow">Daily Reminder</p>
+          <h2>Quick Entry</h2>
+        </div>
+        <div class="stacked-field full-width">
+          <span class="field-label">Type</span>
+          <div class="segmented-control">
+            <input type="radio" id="modal-expense" name="txnType" value="Expense" checked>
+            <label for="modal-expense" class="segment">Expense</label>
+            <input type="radio" id="modal-earning" name="txnType" value="Earning">
+            <label for="modal-earning" class="segment">Earning</label>
+          </div>
+        </div>
+        <label class="stacked-field">
+          <span>Product / Source</span>
+          <input id="modal-name" name="name" type="text" required />
+        </label>
+        <label class="stacked-field">
+          <span>Price</span>
+          <input id="modal-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" required />
+        </label>
+        <label class="stacked-field">
+          <span>Payment Type</span>
+          <select id="modal-payment" name="paymentType" required>
+            <option value="Debit">Debit</option>
+            <option value="Credit">Credit</option>
+            <option value="Cash">Cash</option>
+            <option value="Loan">Loan</option>
+          </select>
+        </label>
+        <label class="stacked-field">
+          <span>Note</span>
+          <input id="modal-note" name="note" type="text" placeholder="Optional note" />
+        </label>
+        <div class="reminder-actions mt-3">
+          <button value="cancel" class="ghost-button" type="button" id="dismiss-reminder">
+            Later
+          </button>
+          <button class="primary-button" type="submit">Save Entry</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "Expense Tracker 2026",
+  "short_name": "Expenses 2026",
+  "description": "Android-friendly expense tracker with spreadsheet-style monthly tabs, totals, reminders, and loan tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3efe6",
+  "theme_color": "#0b6e4f",
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
